@@ -401,8 +401,8 @@
             @endif
 
             @if (in_array(auth()->user()->role, ['admin', 'manager']))
-            <a class="nav-item-link {{ request()->routeIs('manager.*') ? 'active' : '' }}"
-                href="{{ route('manager.index') }}" title="Manage Clients">
+            <a class="nav-item-link {{ request()->routeIs('manager.clients.*') ? 'active' : '' }}"
+                href="{{ route('manager.clients.index') }}" title="Manage Clients">
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">Manage Clients</span>
             </a>
             <a class="nav-item-link {{ request()->routeIs('manager.receptionists.*') ? 'active' : '' }}"

@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Auth::routes();
-// Admin
 
+// Admin
 Route::prefix("admin/mangers")->middleware("auth")->group(function () {
     Route::get('/', [AdminContoller::class, 'index'])->name("admin.managers.index");
     Route::get('/create', [AdminContoller::class, 'create'])->name("admin.managers.create");
@@ -43,14 +43,15 @@ Route::prefix("admin/client")->middleware("auth")->group(function () {
 
 // Manager
 Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
-    Route::get('/', [Manager::class, 'index'])->name('manager.index');
-    Route::get('/create', [Manager::class, 'create'])->name('manager.create');
-    Route::post('/create', [Manager::class, 'store'])->name('manager.store');
-    Route::get('{client}/edit', [Manager::class, 'edit'])->name('manager.edit');
-    Route::post('{client}/edit', [Manager::class, 'update'])->name('manager.update');
-    Route::post('{client}', [Manager::class, 'destory'])->name('manager.destory');
-    Route::get('/{client}', [Manager::class, 'show'])->name('manager.show');
+    Route::get('/', [Manager::class, 'index'])->name('manager.clients.index');
+    Route::get('/create', [Manager::class, 'create'])->name('manager.clients.create');
+    Route::post('/create', [Manager::class, 'store'])->name('manager.clients.store');
+    Route::get('{client}/edit', [Manager::class, 'edit'])->name('manager.clients.edit');
+    Route::post('{client}/edit', [Manager::class, 'update'])->name('manager.clients.update');
+    Route::post('{client}', [Manager::class, 'destory'])->name('manager.clients.destory');
+    Route::get('/{client}', [Manager::class, 'show'])->name('manager.clients.show');
 });
+
 // Manager receptionists
 Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
     Route::get('/', [ManagerReceptionistsController::class, 'index'])->name('manager.receptionists.index');

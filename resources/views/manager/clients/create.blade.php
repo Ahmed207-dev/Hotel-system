@@ -1,4 +1,4 @@
 @extends("layouts.app")
 @section('content')
-@include("manager._form")
+@include("manager.clients._form")
 @endsection

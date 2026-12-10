@@ -16,16 +16,16 @@ class Manager extends Controller
     public function index()
     {
         $clients = User::where('role', 'user')->get();
-        return view('manager.index', compact('clients'));
+        return view('manager.clients.index', compact('clients'));
     }
     public function show(User $client)
     {
-        return view('manager.show', compact('client'));
+        return view('manager.clients.show', compact('client'));
     }
     public function create()
     {
         $countries =  Countries::all()->pluck('name.common')->sort();
-        return view('manager.create', compact('countries'));
+        return view('manager.clients.create', compact('countries'));
     }
     public function store(PostStoreRequestManager $request)
     {
@@ -36,12 +36,12 @@ class Manager extends Controller
             $data['avater_image'] = $request->file('avater_image')->store("clients", "public");
         }
         User::create($data);
-        return redirect()->route("manager.index");
+        return redirect()->route("manager.clients.index");
     }
     public function edit(User $client)
     {
         $countries =  Countries::all()->pluck('name.common')->sort();
-        return view('manager.edit', compact('client', 'countries'));
+        return view('manager.clients.edit', compact('client', 'countries'));
     }
     public function update(UpdateStoreRequestManager $request, User $client)
     {
@@ -59,7 +59,7 @@ class Manager extends Controller
             $data['avater_image'] = $request->file('avater_image')->store("clients", "public");
         }
         $client->update($data);
-        return redirect()->route("manager.index");
+        return redirect()->route("manager.clients.index");
     }
     public function destory(User $client)
     {
@@ -68,6 +68,6 @@ class Manager extends Controller
             Storage::disk('public')->delete($client->avater_image);
             $client->update(["avater_image" => null]);
         }
-        return redirect()->route("manager.index");
+        return redirect()->route("manager.clients.index");
     }
 }

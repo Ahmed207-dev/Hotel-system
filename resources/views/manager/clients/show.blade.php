@@ -7,10 +7,10 @@
         <p class="page-sub">{{ $client->name }}</p>
     </div>
     <div class="d-flex gap-2">
-        <a href="{{ route('manager.index') }}" class="btn btn-outline-secondary">
+        <a href="{{ route('manager.clients.index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left me-1"></i>Back to clients
         </a>
-        <a href="{{ route('manager.edit', $client->id) }}" class="btn btn-primary">
+        <a href="{{ route('manager.clients.edit', $client->id) }}" class="btn btn-primary">
             <i class="bi bi-pencil me-1"></i>Edit
         </a>
     </div>

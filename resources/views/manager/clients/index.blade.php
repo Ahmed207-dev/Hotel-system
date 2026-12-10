@@ -6,7 +6,7 @@
         <h1 class="page-title">Clients</h1>
         <p class="page-sub">{{ $clients->count() }} registered {{ Str::plural('client', $clients->count()) }}</p>
     </div>
-    <a href="{{ route('manager.create') }}" class="btn btn-primary">
+    <a href="{{ route('manager.clients.create') }}" class="btn btn-primary">
         <i class="bi bi-plus-lg me-1"></i>Add client
     </a>
 </div>
@@ -58,15 +58,15 @@
 
                     <td>
                         <div class="d-flex justify-content-end gap-2">
-                            <a href="{{ route('manager.show', $client->id) }}"
+                            <a href="{{ route('manager.clients.show', $client->id) }}"
                                 class="btn btn-sm btn-outline-secondary" title="Show">
                                 <i class="bi bi-eye"></i>
                             </a>
-                            <a href="{{ route('manager.edit', $client->id) }}"
+                            <a href="{{ route('manager.clients.edit', $client->id) }}"
                                 class="btn btn-sm btn-outline-primary" title="Edit">
                                 <i class="bi bi-pencil"></i>
                             </a>
-                            <form method="post" action="{{ route('manager.destory', $client->id) }}"
+                            <form method="post" action="{{ route('manager.clients.destory', $client->id) }}"
                                 onsubmit="return confirm('Delete {{ addslashes($client->name) }}? This cannot be undone.')">
                                 @csrf
                                 <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
@@ -79,7 +79,7 @@
                 @empty
                 <tr>
                     <td colspan="5" class="text-center text-muted py-5">
-                        No clients yet. <a href="{{ route('manager.create') }}">Add the first client</a>.
+                        No clients yet. <a href="{{ route('manager.clients.create') }}">Add the first client</a>.
                     </td>
                 </tr>
                 @endforelse

@@ -3,13 +3,13 @@
         <h1 class="page-title">{{ isset($client) ? 'Edit client' : 'New client' }}</h1>
         <p class="page-sub">{{ isset($client) ? 'Update the client details below' : 'Fill in the details to add a client' }}</p>
     </div>
-    <a href="{{ route('manager.index') }}" class="btn btn-outline-secondary">
+    <a href="{{ route('manager.clients.index') }}" class="btn btn-outline-secondary">
         <i class="bi bi-arrow-left me-1"></i>Back to clients
     </a>
 </div>
 
 <form class="panel mx-auto" style="max-width: 820px;" method="post"
-    action="{{  isset($client) ? route("manager.update",$client->id) : route("manager.store")}}"
+    action="{{  isset($client) ? route("manager.clients.update",$client->id) : route("manager.clients.store")}}"
     enctype="multipart/form-data">
     @csrf
     <div class="panel-body">
@@ -96,7 +96,7 @@
     </div>
 
     <div class="panel-body d-flex justify-content-end gap-2" style="border-top: 1px solid var(--line);">
-        <a href="{{ route('manager.index') }}" class="btn btn-light">Cancel</a>
+        <a href="{{ route('manager.clients.index') }}" class="btn btn-light">Cancel</a>
         <button type="submit" class="btn btn-primary">{{ isset($client) ? 'Update client' : 'Create client' }}</button>
     </div>
 </form>
