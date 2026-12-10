@@ -43,4 +43,10 @@ Route::prefix("admin/client")->middleware("auth")->group(function () {
 // Manager
 Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
     Route::get('/', [Manager::class, 'index'])->name('manager.index');
+    Route::get('/create', [Manager::class, 'create'])->name('manager.create');
+    Route::post('/create', [Manager::class, 'store'])->name('manager.store');
+    Route::get('{client}/edit', [Manager::class, 'edit'])->name('manager.edit');
+    Route::post('{client}/edit', [Manager::class, 'update'])->name('manager.update');
+    Route::post('{client}', [Manager::class, 'destory'])->name('manager.destory');
+    Route::get('/{client}', [Manager::class, 'show'])->name('manager.show');
 });
