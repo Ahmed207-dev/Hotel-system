@@ -4,7 +4,7 @@
 
 <div class="page-header">
     <div>
-        <h1 class="page-title">Managers</h1>
+        <h1 class="page-title">Receptions</h1>
         <p class="page-sub">{{ $receptions->count() }} registered {{ Str::plural('reception', $receptions->count()) }}</p>
     </div>
     <a href="{{ route('admin.reception.create') }}" class="btn btn-primary">

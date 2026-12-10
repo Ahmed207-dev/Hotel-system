@@ -3,10 +3,12 @@
 use App\Http\Controllers\admin\clients\AdminContollerClient;
 use App\Http\Controllers\admin\managers\AdminContoller;
 use App\Http\Controllers\admin\reception\AdminContollerReception;
+use App\Http\Controllers\manager\Manager;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Auth::routes();
+// Admin
 
 Route::prefix("admin/mangers")->middleware("auth")->group(function () {
     Route::get('/', [AdminContoller::class, 'index'])->name("admin.managers.index");
@@ -36,4 +38,9 @@ Route::prefix("admin/client")->middleware("auth")->group(function () {
     Route::post('/{client}/edit', [AdminContollerClient::class, 'update'])->name("admin.clients.update");
     Route::post('/{client}', [AdminContollerClient::class, 'destory'])->name("admin.clients.destory");
     Route::get('/{client}', [AdminContollerClient::class, 'show'])->name("admin.clients.show");
+});
+
+// Manager
+Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
+    Route::get('/', [Manager::class, 'index']);
 });
