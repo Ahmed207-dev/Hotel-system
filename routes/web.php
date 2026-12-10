@@ -4,6 +4,7 @@ use App\Http\Controllers\admin\clients\AdminContollerClient;
 use App\Http\Controllers\admin\managers\AdminContoller;
 use App\Http\Controllers\admin\reception\AdminContollerReception;
 use App\Http\Controllers\manager\Manager;
+use App\Http\Controllers\manager\receptionists\ManagerReceptionistsController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -49,4 +50,8 @@ Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
     Route::post('{client}/edit', [Manager::class, 'update'])->name('manager.update');
     Route::post('{client}', [Manager::class, 'destory'])->name('manager.destory');
     Route::get('/{client}', [Manager::class, 'show'])->name('manager.show');
+});
+// Manager receptionists
+Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
+    Route::get('/', [ManagerReceptionistsController::class, 'index'])->name('manager.receptionists.index');
 });

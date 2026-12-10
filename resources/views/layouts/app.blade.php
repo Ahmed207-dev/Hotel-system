@@ -405,6 +405,11 @@
                 href="{{ route('manager.index') }}" title="Manage Clients">
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">Manage Clients</span>
             </a>
+            <a class="nav-item-link {{ request()->routeIs('manager.receptionists.*') ? 'active' : '' }}"
+                href="{{ route('manager.receptionists.index') }}" title="manage Receptionists">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">manage Receptionists</span>
+            </a>
+
             @endif
 
         </nav>
