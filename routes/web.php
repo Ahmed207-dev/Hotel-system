@@ -42,5 +42,5 @@ Route::prefix("admin/client")->middleware("auth")->group(function () {
 
 // Manager
 Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
-    Route::get('/', [Manager::class, 'index']);
+    Route::get('/', [Manager::class, 'index'])->name('manager.index');
 });
