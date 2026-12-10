@@ -55,4 +55,10 @@ Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
 // Manager receptionists
 Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
     Route::get('/', [ManagerReceptionistsController::class, 'index'])->name('manager.receptionists.index');
+    Route::get('/create', [ManagerReceptionistsController::class, 'create'])->name('manager.receptionists.create');
+    Route::post('/create', [ManagerReceptionistsController::class, 'store'])->name('manager.receptionists.store');
+    Route::get('/{reception}/edit', [ManagerReceptionistsController::class, 'edit'])->name('manager.receptionists.edit');
+    Route::post('/{reception}/edit', [ManagerReceptionistsController::class, 'update'])->name('manager.receptionists.update');
+    Route::post('/{reception}', [ManagerReceptionistsController::class, 'destory'])->name('manager.receptionists.destory');
+    Route::get('/{reception}', [ManagerReceptionistsController::class, 'show'])->name('manager.receptionists.show');
 });

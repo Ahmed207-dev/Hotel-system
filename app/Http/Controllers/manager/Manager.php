@@ -45,7 +45,6 @@ class Manager extends Controller
     }
     public function update(UpdateStoreRequestManager $request, User $client)
     {
-
         $data = $request->validated();
         if (!empty($data['password'])) { // 
             $data['password'] = Hash::make($data['password']);
