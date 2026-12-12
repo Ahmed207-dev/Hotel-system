@@ -61,4 +61,5 @@ Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
     Route::post('/{reception}/edit', [ManagerReceptionistsController::class, 'update'])->name('manager.receptionists.update');
     Route::post('/{reception}', [ManagerReceptionistsController::class, 'destory'])->name('manager.receptionists.destory');
     Route::get('/{reception}', [ManagerReceptionistsController::class, 'show'])->name('manager.receptionists.show');
+    Route::patch('/{reception}/toggle-ban', [ManagerReceptionistsController::class, 'toggleBan'])->name('manager.receptionists.toggle-ban');;
 });

@@ -10,18 +10,30 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'avater_image', 'national_id', 'role', 'country', 'gender', 'is_approved', 'number'])]
+#[Fillable([
+    'name',
+    'email',
+    'password',
+    'avater_image',
+    'national_id',
+    'role',
+    'country',
+    'gender',
+    'is_approved',
+    'number',
+    'created_by',
+    'is_banned'
+])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
     protected function casts(): array
     {
         return [

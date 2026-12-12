@@ -38,12 +38,6 @@ class LoginController extends Controller
             'user'       => '/client/reservations',
         };
     }
-
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
@@ -52,5 +46,14 @@ class LoginController extends Controller
     protected function loggedOut(Request $request)
     {
         return redirect()->route('login'); // أو redirect('/login')
+    }
+    protected function authenticated(Request $request, $user)
+    {
+        if ($user->is_banned) {
+            Auth::logout();
+            return redirect()->route('login')->withErrors([
+                'email' => 'Your account has been banned.',
+            ]);
+        }
     }
 }

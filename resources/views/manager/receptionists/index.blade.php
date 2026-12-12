@@ -18,6 +18,9 @@
                     <th scope="col" style="width: 60px;">#</th>
                     <th scope="col">Receptionists</th>
                     <th scope="col">Created_at</th>
+                    @if(auth()->user()->role === 'admin')
+                    <th>Manager Name</th>
+                    @endif
                     <th scope="col" class="text-end">Actions</th>
                 </tr>
             </thead>
@@ -25,7 +28,6 @@
                 @forelse ($receptionists as $i => $receptionist)
                 <tr>
                     <th scope="row" class="text-muted fw-normal">{{ $i + 1 }}</th>
-
                     <td>
                         <div class="d-flex align-items-center gap-3">
                             @if ($receptionist->avater_image)
@@ -42,13 +44,17 @@
                     </td>
 
                     <td>{{ $receptionist->created_at->format('Y-m-d') ?: '' }}</td>
-
+                    @if(auth()->user()->role === 'admin')
+                    <td>{{ $receptionist->creator->name ?? "" }}</td>
+                    @endif
                     <td>
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ route('manager.receptionists.show', $receptionist->id) }}"
                                 class="btn btn-sm btn-outline-secondary" title="Show">
                                 <i class="bi bi-eye"></i>
                             </a>
+                            @if(auth()->user()->role === 'admin' || $receptionist->created_by === auth()->id())
+
                             <a href="{{ route('manager.receptionists.edit', $receptionist->id) }}"
                                 class="btn btn-sm btn-outline-primary" title="Edit">
                                 <i class="bi bi-pencil"></i>
@@ -60,12 +66,20 @@
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </form>
-                            <a href="{{ route('manager.receptionists.edit', $receptionist->id) }}"
-                                class="btn btn-sm btn-outline-primary" title="block">
-                                <i class="bi bi-ban"></i>
-                            </a>
-
-
+                            <form method="post" action="{{  route('manager.receptionists.toggle-ban', $receptionist->id)}}">
+                                @csrf
+                                @method('PATCH')
+                                @if($receptionist->is_banned)
+                                <button type="submit" class="btn btn-sm btn-success" title="Unban">
+                                    <i class="bi bi-unlock"></i> Unban
+                                </button>
+                                @else
+                                <button type="submit" class="btn btn-sm btn-outline-warning" title="Ban">
+                                    <i class="bi bi-ban"></i> Ban
+                                </button>
+                                @endif
+                            </form>
+                            @endif
                         </div>
                     </td>
                 </tr>

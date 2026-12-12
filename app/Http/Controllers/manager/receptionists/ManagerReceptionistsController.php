@@ -8,6 +8,7 @@ use App\Http\Requests\manager\receptionists\PostStoreRequestManagerReceptionists
 use App\Http\Requests\manager\receptionists\UpdateStoreRequestManagerReceptionists;
 use App\Http\Requests\manager\UpdateStoreRequestManager;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -30,12 +31,14 @@ class ManagerReceptionistsController extends Controller
     }
     public function store(PostStoreRequestManagerReceptionists $request)
     {
+
         $data = $request->validated();
         $data['password'] = Hash::make($data['password']);
         $data['role'] = 'reception';
         if ($request->hasFile("avater_image")) {
             $data['avater_image'] = $request->file('avater_image')->store("receptionists", "public");
         }
+        $data['created_by'] = Auth::id();
         User::create($data);
         return redirect()->route("manager.receptionists.index");
     }
@@ -45,6 +48,9 @@ class ManagerReceptionistsController extends Controller
     }
     public function update(UpdateStoreRequestManagerReceptionists $request, User $reception)
     {
+        if (Auth::user()->role !== 'admin' && $reception->created_by) {
+            abort(403, 'Unauthorized action.');
+        }
         $data = $request->validated();
         if (!empty($data['password'])) {
             $data['password'] = Hash::make($data['password']);
@@ -62,11 +68,25 @@ class ManagerReceptionistsController extends Controller
     }
     public function destory(User $reception)
     {
+        if (Auth::user()->role !== 'admin' && $reception->created_by) {
+            abort(403, 'Unauthorized action.');
+        }
         $reception->delete();
         if ($reception->avater_image) {
             Storage::disk('public')->delete($reception->avater_image);
             $reception->update(["avater_image" => null]);
         }
         return redirect()->route("manager.receptionists.index");
+    }
+    public function toggleBan(User $reception)
+    {
+        if (Auth::user()->role !== 'admin' && $reception->created_by) {
+            abort(403, 'Unauthorized action.');
+        }
+        $reception->update([
+            'is_banned' => ! $reception->is_banned,
+        ]);
+
+        return back();
     }
 }
