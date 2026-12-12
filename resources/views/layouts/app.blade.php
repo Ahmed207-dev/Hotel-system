@@ -385,6 +385,7 @@
         </a>
 
         <nav class="nav-area">
+            <!-- admin -->
             @if (auth()->user()->role === 'admin')
             <a class="nav-item-link {{ request()->routeIs('admin.managers.*') ? 'active' : '' }}"
                 href="{{ route('admin.managers.index') }}" title="Managers">
@@ -399,7 +400,7 @@
                 <i class="bi bi-people"></i><span class="nav-text">Clients</span>
             </a>
             @endif
-
+            <!-- manager -->
             @if (in_array(auth()->user()->role, ['admin', 'manager']))
             <a class="nav-item-link {{ request()->routeIs('manager.clients.*') ? 'active' : '' }}"
                 href="{{ route('manager.clients.index') }}" title="Manage Clients">
@@ -409,7 +410,10 @@
                 href="{{ route('manager.receptionists.index') }}" title="manage Receptionists">
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">manage Receptionists</span>
             </a>
-
+            <a class="nav-item-link {{ request()->routeIs('manager.floors.*') ? 'active' : '' }}"
+                href="{{ route('manager.floors.index') }}" title="manage Receptionists">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">manage Floors</span>
+            </a>
             @endif
 
         </nav>

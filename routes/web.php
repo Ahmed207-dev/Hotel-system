@@ -3,6 +3,7 @@
 use App\Http\Controllers\admin\clients\AdminContollerClient;
 use App\Http\Controllers\admin\managers\AdminContoller;
 use App\Http\Controllers\admin\reception\AdminContollerReception;
+use App\Http\Controllers\manager\floors\ManagerFloorsController;
 use App\Http\Controllers\manager\Manager;
 use App\Http\Controllers\manager\receptionists\ManagerReceptionistsController;
 use Illuminate\Support\Facades\Auth;
@@ -62,4 +63,15 @@ Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
     Route::post('/{reception}', [ManagerReceptionistsController::class, 'destory'])->name('manager.receptionists.destory');
     Route::get('/{reception}', [ManagerReceptionistsController::class, 'show'])->name('manager.receptionists.show');
     Route::patch('/{reception}/toggle-ban', [ManagerReceptionistsController::class, 'toggleBan'])->name('manager.receptionists.toggle-ban');;
+});
+// Manager Floors
+
+Route::prefix('manager/floors')->middleware('auth')->group(function () {
+    Route::get('/', [ManagerFloorsController::class, 'index'])->name('manager.floors.index');
+    Route::get('/create', [ManagerFloorsController::class, 'create'])->name('manager.floors.create');
+    Route::post('/create', [ManagerFloorsController::class, 'store'])->name('manager.floors.store');
+    Route::get('/{floor}', [ManagerFloorsController::class, 'show'])->name('manager.floors.show');
+    Route::get('/{floor}/edit', [ManagerFloorsController::class, 'edit'])->name('manager.floors.edit');
+    Route::post('/{floor}/edit', [ManagerFloorsController::class, 'update'])->name('manager.floors.update');
+    Route::post('/{floor}', [ManagerFloorsController::class, 'destroy'])->name('manager.floors.destroy');
 });

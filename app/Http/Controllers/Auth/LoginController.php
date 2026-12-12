@@ -34,7 +34,7 @@ class LoginController extends Controller
         return match ($role) {
             'admin'        => '/admin/mangers',
             'manager'      => '/manager/dashboard',
-            'receptionist' => '/reception/dashboard',
+            'reception' => '/reception/dashboard',
             'user'       => '/client/reservations',
         };
     }
