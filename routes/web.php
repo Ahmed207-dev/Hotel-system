@@ -6,6 +6,7 @@ use App\Http\Controllers\admin\reception\AdminContollerReception;
 use App\Http\Controllers\manager\floors\ManagerFloorsController;
 use App\Http\Controllers\manager\Manager;
 use App\Http\Controllers\manager\receptionists\ManagerReceptionistsController;
+use App\Http\Controllers\manager\rooms\ManagerRoomsController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -65,7 +66,6 @@ Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
     Route::patch('/{reception}/toggle-ban', [ManagerReceptionistsController::class, 'toggleBan'])->name('manager.receptionists.toggle-ban');;
 });
 // Manager Floors
-
 Route::prefix('manager/floors')->middleware('auth')->group(function () {
     Route::get('/', [ManagerFloorsController::class, 'index'])->name('manager.floors.index');
     Route::get('/create', [ManagerFloorsController::class, 'create'])->name('manager.floors.create');
@@ -74,4 +74,14 @@ Route::prefix('manager/floors')->middleware('auth')->group(function () {
     Route::get('/{floor}/edit', [ManagerFloorsController::class, 'edit'])->name('manager.floors.edit');
     Route::post('/{floor}/edit', [ManagerFloorsController::class, 'update'])->name('manager.floors.update');
     Route::post('/{floor}', [ManagerFloorsController::class, 'destroy'])->name('manager.floors.destroy');
+});
+// Manager Rooms
+Route::prefix('manager/rooms')->middleware('auth')->group(function () {
+    Route::get('/', [ManagerRoomsController::class, 'index'])->name('manager.rooms.index');
+    Route::get('/create', [ManagerRoomsController::class, 'create'])->name('manager.rooms.create');
+    Route::post('/create', [ManagerRoomsController::class, 'store'])->name('manager.rooms.store');
+    Route::get('/{room}', [ManagerRoomsController::class, 'show'])->name('manager.rooms.show');
+    Route::get('/{room}/edit', [ManagerRoomsController::class, 'edit'])->name('manager.rooms.edit');
+    Route::post('/{room}/edit', [ManagerRoomsController::class, 'update'])->name('manager.rooms.update');
+    Route::post('/{room}', [ManagerRoomsController::class, 'destroy'])->name('manager.rooms.destroy');
 });

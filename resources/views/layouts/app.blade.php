@@ -411,8 +411,12 @@
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">manage Receptionists</span>
             </a>
             <a class="nav-item-link {{ request()->routeIs('manager.floors.*') ? 'active' : '' }}"
-                href="{{ route('manager.floors.index') }}" title="manage Receptionists">
+                href="{{ route('manager.floors.index') }}" title="manage floors">
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">manage Floors</span>
+            </a>
+            <a class="nav-item-link {{ request()->routeIs('manager.rooms.*') ? 'active' : '' }}"
+                href="{{ route('manager.rooms.index') }}" title="manage rooms">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">manage Rooms</span>
             </a>
             @endif
 
