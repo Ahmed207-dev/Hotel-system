@@ -62,6 +62,9 @@
                                     {{ __('Forgot Your Password?') }}
                                 </a>
                                 @endif
+                                     <a class="btn btn-link" href="/register">
+                                    {{ __("Doesn't have acoount?") }}
+                                </a>
                             </div>
                         </div>
                     </form>
