@@ -3,6 +3,7 @@
 use App\Http\Controllers\admin\clients\AdminContollerClient;
 use App\Http\Controllers\admin\managers\AdminContoller;
 use App\Http\Controllers\admin\reception\AdminContollerReception;
+use App\Http\Controllers\client\ClientsController;
 use App\Http\Controllers\manager\floors\ManagerFloorsController;
 use App\Http\Controllers\manager\Manager;
 use App\Http\Controllers\manager\receptionists\ManagerReceptionistsController;
@@ -11,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Auth::routes();
-
 // Admin
 Route::prefix("admin/mangers")->middleware("auth")->group(function () {
     Route::get('/', [AdminContoller::class, 'index'])->name("admin.managers.index");
@@ -65,6 +65,7 @@ Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
     Route::get('/{reception}', [ManagerReceptionistsController::class, 'show'])->name('manager.receptionists.show');
     Route::patch('/{reception}/toggle-ban', [ManagerReceptionistsController::class, 'toggleBan'])->name('manager.receptionists.toggle-ban');;
 });
+
 // Manager Floors
 Route::prefix('manager/floors')->middleware('auth')->group(function () {
     Route::get('/', [ManagerFloorsController::class, 'index'])->name('manager.floors.index');
@@ -75,6 +76,7 @@ Route::prefix('manager/floors')->middleware('auth')->group(function () {
     Route::post('/{floor}/edit', [ManagerFloorsController::class, 'update'])->name('manager.floors.update');
     Route::post('/{floor}', [ManagerFloorsController::class, 'destroy'])->name('manager.floors.destroy');
 });
+
 // Manager Rooms
 Route::prefix('manager/rooms')->middleware('auth')->group(function () {
     Route::get('/', [ManagerRoomsController::class, 'index'])->name('manager.rooms.index');
@@ -85,3 +87,13 @@ Route::prefix('manager/rooms')->middleware('auth')->group(function () {
     Route::post('/{room}/edit', [ManagerRoomsController::class, 'update'])->name('manager.rooms.update');
     Route::post('/{room}', [ManagerRoomsController::class, 'destroy'])->name('manager.rooms.destroy');
 });
+
+// Clients
+Route::prefix('client/reservations')->middleware('auth')->group(function () {
+    Route::get('/', [ClientsController::class, 'index'])->name('client.index');
+    Route::get('/success', [ClientsController::class, 'success'])->name('client.reservations.success'); // stripe
+    Route::get('/{room}', [ClientsController::class, 'show'])->name('client.show');
+    Route::post('/{room}', [ClientsController::class, 'store'])->name('client.store');
+});
+
+Route::get('/my-reservations', [ClientsController::class, 'my_reservations'])->name('client.my-reservations');

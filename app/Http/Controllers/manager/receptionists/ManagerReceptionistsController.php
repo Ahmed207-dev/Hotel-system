@@ -80,7 +80,7 @@ class ManagerReceptionistsController extends Controller
     }
     public function toggleBan(User $reception)
     {
-        if (Auth::user()->role !== 'admin' && $reception->created_by) {
+        if (Auth::user()->role !== 'admin' && $reception->created_by !== Auth::id()) {
             abort(403, 'Unauthorized action.');
         }
         $reception->update([

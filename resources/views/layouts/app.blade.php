@@ -420,6 +420,18 @@
             </a>
             @endif
 
+            @if (in_array(auth()->user()->role, ['admin', 'user']))
+            <a class="nav-item-link {{ request()->routeIs(['client.index','client.show','client.store']) ? 'active' : '' }}"
+                href="{{ route('client.index') }}" title="Make Reservations">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">Make Reservations</span>
+            </a>
+              <a class="nav-item-link {{ request()->routeIs(['client.my-reservations']) ? 'active' : '' }}"
+                href="{{ route('client.my-reservations') }}" title="My Reservations">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">My Reservations</span>
+            </a>
+            @endif
+
+
         </nav>
         @auth
         <div class="sidebar-bottom">
