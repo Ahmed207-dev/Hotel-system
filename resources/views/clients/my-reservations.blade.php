@@ -13,6 +13,9 @@
                     <th scope="col">Paid_Price</th>
                     <th scope="col">Accompany Number</th>
                     <th scope="col">Room Number</th>
+                    @if (Auth::user()->role ==='admin')
+                    <th scope="col">Client Name</th>
+                    @endif
                 </tr>
             </thead>
             <tbody>
@@ -23,7 +26,9 @@
                     <td>{{ $Reservation->paid_price }} $</td>
                     <td>{{ $Reservation->accompany_number}}</td>
                     <td>{{ $Reservation->room->number}}</td>
-           
+                    @if (Auth::user()->role ==='admin')
+                    <th scope="col">{{ $Reservation->client->name }}</th>
+                    @endif
             </tr>
                   @endforeach 
             </tbody>
