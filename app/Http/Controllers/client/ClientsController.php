@@ -30,7 +30,6 @@ class ClientsController extends Controller
         } else {
             $Reservations = Reservation::where('client_id', Auth::id())->get();
         }
-
         return view('clients.my-reservations', compact('Reservations'));
     }
     public function show(Room $room)
@@ -75,7 +74,7 @@ class ClientsController extends Controller
             return redirect()->route('client.index');
         }
 
-        Stripe::setApiKey(config('STRIPE_SECRET'));
+        Stripe::setApiKey(config('services.stripe.secret'));
 
         $session = Session::retrieve($sessionId);
 

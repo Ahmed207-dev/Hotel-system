@@ -441,7 +441,11 @@
                 href="{{ route('reception.Approved.index') }}" title="My Approved Clients">
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">My Approved Clients</span>
             </a>
-          
+              </a>
+                    <a class="nav-item-link {{ request()->routeIs('reception.reservations.*') ? 'active' : '' }}"
+                href="{{ route('reception.reservations.index') }}" title="Clients Reservations">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">My Clients Reservations</span>
+            </a>
             @endif
         </nav>
         @auth

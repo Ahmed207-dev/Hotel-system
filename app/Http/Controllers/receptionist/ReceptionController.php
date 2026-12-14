@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\receptionist;
 
 use App\Http\Controllers\Controller;
+use App\Models\Reservation;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
@@ -31,5 +32,15 @@ class ReceptionController extends Controller
             $users = User::where('approved_by', Auth::id())->get();
         }
         return view('receptionist.approved', compact('users'));
+    }
+    public function reservations()
+    {
+        if (Auth::user()->role === 'admin') {
+            $Reservations = Reservation::all();
+        } else {
+            $approvedClientIds = User::where('approved_by', Auth::id())->pluck('id');
+            $Reservations = Reservation::whereIn('client_id', $approvedClientIds)->get();
+        }
+        return view('receptionist.reservations', compact('Reservations'));
     }
 }
