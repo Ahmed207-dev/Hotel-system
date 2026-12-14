@@ -104,3 +104,4 @@ Route::prefix('reception/dashboard')->middleware('auth')->group(function () {
     Route::get("/", [ReceptionController::class, 'index'])->name('reception.pending.index');
     Route::post("/{user}", [ReceptionController::class, 'store'])->name('reception.pending.store');
 });
+Route::get('reception/Approved', [ReceptionController::class, 'approved'])->name('reception.Approved.index');

@@ -22,7 +22,8 @@ use Illuminate\Notifications\Notifiable;
     'is_approved',
     'number',
     'created_by',
-    'is_banned'
+    'is_banned',
+    'approved_by'
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -47,5 +48,9 @@ class User extends Authenticatable
             ->count(50)
             ->hasPosts(1)
             ->create();
+    }
+    public function reception()
+    {
+        return $this->belongsTo(User::class, 'approved_by');
     }
 }

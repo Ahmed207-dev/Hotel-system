@@ -437,6 +437,11 @@
                 href="{{ route('reception.pending.index') }}" title="Manage Clients">
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">Manage Clients</span>
             </a>
+                    <a class="nav-item-link {{ request()->routeIs('reception.Approved.*') ? 'active' : '' }}"
+                href="{{ route('reception.Approved.index') }}" title="My Approved Clients">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">My Approved Clients</span>
+            </a>
+          
             @endif
         </nav>
         @auth

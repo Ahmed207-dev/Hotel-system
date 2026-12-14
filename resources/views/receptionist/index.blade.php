@@ -48,12 +48,12 @@
                     </td>
 
                     <td>{{ $user->number ?: '' }}</td>
-                      <td>
+                      <td class="text-end">
                         <!-- Protect Bug confirm('Are you sure {{ $user->name }}?'  -->
                         <form onsubmit="return confirm('Are you sure you want to activate ' + @js($user->name) + '?')"  
                          action="{{route('reception.pending.store',$user->id)}}" method="post">
                             @csrf
-                        <button  class="btn btn-sm btn-primary" type="submit">Make Active</button>
+                        <button  class="btn btn-sm btn-primary" type="submit">Approve Client</button>
                       </form>
                       </td>
                 </tr>

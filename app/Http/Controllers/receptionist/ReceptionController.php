@@ -18,7 +18,18 @@ class ReceptionController extends Controller
     }
     public function store(Request $request, User $user)
     {
-        $user->update(['is_approved' => 1]);
+        $data['approved_by'] = Auth::id();
+        $data['is_approved'] = 1;
+        $user->update($data);
         return redirect()->route('reception.pending.index');
+    }
+    public function approved()
+    {
+        if (Auth::user()->role === 'admin') {
+            $users = User::where('is_approved', 1)->get();
+        } else {
+            $users = User::where('approved_by', Auth::id())->get();
+        }
+        return view('receptionist.approved', compact('users'));
     }
 }
