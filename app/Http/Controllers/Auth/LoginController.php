@@ -55,5 +55,12 @@ class LoginController extends Controller
                 'email' => 'Your account has been banned.',
             ]);
         }
+
+        if ($user->role === 'user' && !$user->is_approved) {
+            Auth::logout();
+            return redirect()->route('login')->withErrors([
+                'email' => 'حسابك لسه في انتظار موافقة موظف الاستقبال.',
+            ]);
+        }
     }
 }
