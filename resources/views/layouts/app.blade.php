@@ -419,6 +419,7 @@
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">manage Rooms</span>
             </a>
             @endif
+            <!-- User -->
 
             @if (in_array(auth()->user()->role, ['admin', 'user']))
             <a class="nav-item-link {{ request()->routeIs(['client.index','client.show','client.store']) ? 'active' : '' }}"
@@ -430,8 +431,13 @@
                 <i class="bi bi-person-lines-fill"></i><span class="nav-text">My Reservations</span>
             </a>
             @endif
-
-
+            <!-- Receptionist -->
+           @if (in_array(auth()->user()->role, ['admin','reception']))
+             <a class="nav-item-link {{ request()->routeIs('reception.pending.*') ? 'active' : '' }}"
+                href="{{ route('reception.pending.index') }}" title="Manage Clients">
+                <i class="bi bi-person-lines-fill"></i><span class="nav-text">Manage Clients</span>
+            </a>
+            @endif
         </nav>
         @auth
         <div class="sidebar-bottom">

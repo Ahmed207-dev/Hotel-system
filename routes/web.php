@@ -8,6 +8,7 @@ use App\Http\Controllers\manager\floors\ManagerFloorsController;
 use App\Http\Controllers\manager\Manager;
 use App\Http\Controllers\manager\receptionists\ManagerReceptionistsController;
 use App\Http\Controllers\manager\rooms\ManagerRoomsController;
+use App\Http\Controllers\receptionist\ReceptionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -97,3 +98,9 @@ Route::prefix('client/reservations')->middleware('auth')->group(function () {
 });
 
 Route::get('/my-reservations', [ClientsController::class, 'my_reservations'])->name('client.my-reservations');
+
+// reception 
+Route::prefix('reception/dashboard')->middleware('auth')->group(function () {
+    Route::get("/", [ReceptionController::class, 'index'])->name('reception.pending.index');
+    Route::post("/{user}", [ReceptionController::class, 'store'])->name('reception.pending.store');
+});
