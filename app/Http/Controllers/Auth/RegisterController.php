@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use PragmaRX\Countries\Package\Countries;
 
 class RegisterController extends Controller
 {
@@ -53,6 +54,10 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'country' => ['required', 'string'],
+            'gender' => ['required', 'in:Male,Female'],
+            'number' => ['required', 'string', 'max:15'],
+            'avater_image' => ['required', 'image', 'mimes:jpg,jpeg,png'],
         ]);
     }
 
@@ -70,12 +75,19 @@ class RegisterController extends Controller
      *
      * @return User
      */
+
+
+    // ضيف الدالة دي جوه كلاس RegisterController
+    public function showRegistrationForm()
+    {
+        $countries = Countries::all()->pluck('name.common')->sort();
+        return view('auth.register', compact('countries'));
+    }
     protected function create(array $data)
     {
-        return User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
-        ]);
+        $data['avater_image'] = request()->file('avater_image')->store('avatars', 'public');
+        $data['password'] = Hash::make($data['password']);
+
+        return User::create($data);
     }
 }

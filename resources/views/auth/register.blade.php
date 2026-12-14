@@ -8,7 +8,7 @@
                 <div class="card-header">{{ __('Register') }}</div>
 
                 <div class="card-body">
-                    <form method="POST" action="{{ route('register') }}">
+                    <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
                         @csrf
 
                         <div class="row mb-3">
@@ -32,6 +32,72 @@
                                 <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
 
                                 @error('email')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+                              <!-- Image -->
+                         <div class="row mb-3">
+                            <label for="image" class="col-md-4 col-form-label text-md-end">{{ __('image') }}</label>
+
+                            <div class="col-md-6">
+                                <input id="image" type="file" class="form-control @error('image') is-invalid @enderror" name="avater_image">
+
+                                @error('image')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                              <!-- Country -->
+                     <div class="row mb-3">
+                            <label for="country" class="col-md-4 col-form-label text-md-end">{{ __('country') }}</label>
+
+                            <div class="col-md-6">
+                              <select class="form-control @error('country') is-invalid @enderror" name="country" id="country">
+                                @foreach ($countries as $country)
+                             <option value="{{ $country }}" {{ old('country') == $country ? 'selected' : '' }}>{{ $country }}</option>
+                    
+                                @endforeach
+                              </select>
+                                @error('country')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                            <!-- Gender -->
+                     <div class="row mb-3">
+                            <label for="gender" class="col-md-4 col-form-label text-md-end">{{ __('gender') }}</label>
+
+                            <div class="col-md-6">
+                              <select class="form-control @error('gender') is-invalid @enderror" name="gender" id="gender">
+                                <option value="Male" {{ old('gender')=='Male' ? 'selected' : '' }} >Male</option>
+                                <option value="Female" {{ old('gender')=='Female' ? 'selected' : '' }} >Female</option>
+                              </select>
+                                @error('gender')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                      <!-- number -->
+                     <div class="row mb-3">
+                            <label for="number" class="col-md-4 col-form-label text-md-end">{{ __('number') }}</label>
+
+                            <div class="col-md-6">
+                              <input type="text" class="form-control @error('number') is-invalid @enderror" 
+                              name="number" id="number" placeholder="01xxxxxxxx" value="{{ old('number') }}">
+                   
+                                @error('number')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                     </span>
