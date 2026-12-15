@@ -23,7 +23,8 @@ use Illuminate\Notifications\Notifiable;
     'number',
     'created_by',
     'is_banned',
-    'approved_by'
+    'approved_by',
+    'last_login_at'
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable

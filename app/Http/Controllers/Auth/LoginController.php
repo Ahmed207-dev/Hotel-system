@@ -58,9 +58,13 @@ class LoginController extends Controller
 
         if ($user->role === 'user' && !$user->is_approved) {
             Auth::logout();
+
             return redirect()->route('login')->withErrors([
                 'email' => 'حسابك لسه في انتظار موافقة موظف الاستقبال.',
             ]);
         }
+        $user->update([
+            'last_login_at' => now(),
+        ]);
     }
 }
