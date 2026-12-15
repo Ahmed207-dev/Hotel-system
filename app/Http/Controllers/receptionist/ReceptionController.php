@@ -5,6 +5,7 @@ namespace App\Http\Controllers\receptionist;
 use App\Http\Controllers\Controller;
 use App\Models\Reservation;
 use App\Models\User;
+use App\Notifications\ClientApprovedNotification;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
@@ -22,6 +23,7 @@ class ReceptionController extends Controller
         $data['approved_by'] = Auth::id();
         $data['is_approved'] = 1;
         $user->update($data);
+        $user->notify(new ClientApprovedNotification());
         return redirect()->route('reception.pending.index');
     }
     public function approved()
