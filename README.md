@@ -55,7 +55,8 @@ A comprehensive full-stack **Hotel Management System** built with **Laravel** an
    ```bash
    git clone [https://github.com/Ahmed207-dev/hotel.git](https://github.com/Ahmed207-dev/hotel.git)
    cd hotel
-**admin**
+## Admin
 Email: admin@admin.com
+</br>
 Password: 123456
 
