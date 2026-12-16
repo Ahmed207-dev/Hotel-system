@@ -58,8 +58,13 @@ class ManagerFloorsController extends Controller
     }
     public function destroy(Floor $floor)
     {
-        if ($floor->created_by !== Auth::id() && Auth::user()->role === 'admin') {
-            abort(403);
+        if ($floor->created_by !== Auth::id() && Auth::user()->role !== 'admin') {
+            return redirect()->route('manager.floors.index')
+                ->with('error', 'You are not authorized to delete this floor.');
+        }
+        if ($floor->rooms()->exists()) {
+            return redirect()->route('manager.floors.index')
+                ->with('error', 'Cannot delete this floor because it has rooms associated with it.');
         }
         $floor->delete();
         return redirect()->route('manager.floors.index');
