@@ -1,58 +1,57 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Hotel Management System (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive full-stack **Hotel Management System** built with **Laravel** and **MySQL**, featuring multi-role access control (Admin, Manager, Receptionist, Client), room and floor management, client approval workflows, Stripe payment integration, queued email notifications, scheduled tasks, and a Sanctum-protected REST API.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Key Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Role-Based Access Control (RBAC)
+* **Custom Role Middleware (`CheckRole`):** Strictly isolates routes per user role (`admin`, `manager`, `receptionist`, `client`) and redirects unauthorized access attempts.
+* **Dynamic Role-Based Home Dashboard:** Personalized quick-access control panel displaying relevant sections based on the authenticated user's role.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Admin Capabilities
+* Default Admin seeded via database seeder (`admin@admin.com`) plus a custom Artisan CLI command (`php artisan create:admin`) to generate additional admin accounts.
+* Full CRUD operations across **Managers**, **Receptionists**, and **Clients**.
+* Full visibility over creator ownership (`Manager Name` column) across receptionists, floors, and rooms.
 
-## Learning Laravel
+### Manager Capabilities
+* **Manage Receptionists:** Full CRUD operations with **Ban / Unban** functionality (restricted to receptionists created by that manager).
+* **Manage Floors:** Full CRUD operations with auto-generated 4-digit floor numbers (immutable on edit) and deletion protection when rooms are associated with a floor.
+* **Manage Rooms:** Full CRUD operations with prices stored in **cents** in the database and formatted in **dollars** in the UI, enforcing unique 4-digit room numbers and integer capacity validation.
+* **Manage Clients:** Full CRUD management for client accounts.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Receptionist Capabilities
+* **Client Approval Workflow:** View pending client registrations and approve accounts.
+* **My Approved Clients:** Isolated view displaying only clients approved by the logged-in receptionist.
+* **Clients Reservations:** Track reservations made by approved clients, preserving historical **paid prices** regardless of future room rate changes.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Client Capabilities
+* **Self-Registration:** Client sign-up with avatar upload, country dropdown (`pragmarx/countries`), gender selection, and pending-approval status.
+* **Room Booking & Stripe Checkout:** Browse available rooms, validate accompanying guests against room capacity, and complete exact-price payments via **Stripe**.
+* **My Reservations:** View personal booking history, room numbers, guest counts, and paid amounts.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Background Jobs, Scheduling & API
+* **Queued Notifications:** Sends a queued welcome email (`ShouldQueue`) via Laravel Notifications immediately upon client approval.
+* **Task Scheduling:** Daily scheduled Artisan command (`app:login-reminder`) that emails clients who have not logged in for over a month.
+* **REST API with Sanctum:** Token-authenticated API endpoint (`GET /api/rooms`) secured with `auth:sanctum`.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Tech Stack
 
-```bash
-composer require laravel/boost --dev
+* **Backend:** PHP 8.3, Laravel, Eloquent ORM, Blade Templates
+* **Database:** MySQL
+* **Authentication & Security:** Laravel UI Auth, Custom Role Middleware, Laravel Sanctum
+* **Payments:** Stripe Checkout Integration
+* **Queues & Scheduling:** Laravel Queues (Database driver), Laravel Console Task Scheduler
+* **Frontend:** Bootstrap, Bootstrap Icons, Custom Responsive UI
 
-php artisan boost:install
-```
+---
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Local Setup & Installation
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/Ahmed207-dev/hotel.git](https://github.com/Ahmed207-dev/hotel.git)
+   cd hotel
