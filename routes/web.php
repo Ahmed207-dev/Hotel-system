@@ -12,9 +12,14 @@ use App\Http\Controllers\receptionist\ReceptionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+
+Route::get('/', function () {
+    return view('home');
+})->middleware('auth');
+
 Auth::routes();
 // Admin
-Route::prefix("admin/mangers")->middleware("auth")->group(function () {
+Route::prefix("admin/mangers")->middleware(["auth", "role:admin"])->group(function () {
     Route::get('/', [AdminContoller::class, 'index'])->name("admin.managers.index");
     Route::get('/create', [AdminContoller::class, 'create'])->name("admin.managers.create");
     Route::post('/create', [AdminContoller::class, 'store'])->name("admin.managers.store");
@@ -24,7 +29,7 @@ Route::prefix("admin/mangers")->middleware("auth")->group(function () {
     Route::get('/{manager}', [AdminContoller::class, 'show'])->name("admin.managers.show");
 });
 
-Route::prefix("admin/reception")->middleware("auth")->group(function () {
+Route::prefix("admin/reception")->middleware(["auth", "role:admin"])->group(function () {
     Route::get('/', [AdminContollerReception::class, 'index'])->name("admin.reception.index");
     Route::get('/create', [AdminContollerReception::class, 'create'])->name("admin.reception.create");
     Route::post('/create', [AdminContollerReception::class, 'store'])->name("admin.reception.store");
@@ -34,7 +39,7 @@ Route::prefix("admin/reception")->middleware("auth")->group(function () {
     Route::get('/{reception}', [AdminContollerReception::class, 'show'])->name("admin.reception.show");
 });
 
-Route::prefix("admin/client")->middleware("auth")->group(function () {
+Route::prefix("admin/client")->middleware(["auth", "role:admin"])->group(function () {
     Route::get('/', [AdminContollerClient::class, 'index'])->name("admin.clients.index");
     Route::get('/create', [AdminContollerClient::class, 'create'])->name("admin.clients.create");
     Route::post('/create', [AdminContollerClient::class, 'store'])->name("admin.clients.store");
@@ -45,7 +50,7 @@ Route::prefix("admin/client")->middleware("auth")->group(function () {
 });
 
 // Manager
-Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
+Route::prefix('manager/dashboard')->middleware(['auth', 'role:admin,manager'])->group(function () {
     Route::get('/', [Manager::class, 'index'])->name('manager.clients.index');
     Route::get('/create', [Manager::class, 'create'])->name('manager.clients.create');
     Route::post('/create', [Manager::class, 'store'])->name('manager.clients.store');
@@ -56,7 +61,7 @@ Route::prefix('manager/dashboard')->middleware('auth')->group(function () {
 });
 
 // Manager receptionists
-Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
+Route::prefix('manager/receptionists')->middleware(['auth', 'role:admin,manager'])->group(function () {
     Route::get('/', [ManagerReceptionistsController::class, 'index'])->name('manager.receptionists.index');
     Route::get('/create', [ManagerReceptionistsController::class, 'create'])->name('manager.receptionists.create');
     Route::post('/create', [ManagerReceptionistsController::class, 'store'])->name('manager.receptionists.store');
@@ -68,7 +73,7 @@ Route::prefix('manager/receptionists')->middleware('auth')->group(function () {
 });
 
 // Manager Floors
-Route::prefix('manager/floors')->middleware('auth')->group(function () {
+Route::prefix('manager/floors')->middleware(['auth', 'role:admin,manager'])->group(function () {
     Route::get('/', [ManagerFloorsController::class, 'index'])->name('manager.floors.index');
     Route::get('/create', [ManagerFloorsController::class, 'create'])->name('manager.floors.create');
     Route::post('/create', [ManagerFloorsController::class, 'store'])->name('manager.floors.store');
@@ -79,7 +84,7 @@ Route::prefix('manager/floors')->middleware('auth')->group(function () {
 });
 
 // Manager Rooms
-Route::prefix('manager/rooms')->middleware('auth')->group(function () {
+Route::prefix('manager/rooms')->middleware(['auth', 'role:admin,manager'])->group(function () {
     Route::get('/', [ManagerRoomsController::class, 'index'])->name('manager.rooms.index');
     Route::get('/create', [ManagerRoomsController::class, 'create'])->name('manager.rooms.create');
     Route::post('/create', [ManagerRoomsController::class, 'store'])->name('manager.rooms.store');
@@ -90,19 +95,23 @@ Route::prefix('manager/rooms')->middleware('auth')->group(function () {
 });
 
 // Clients
-Route::prefix('client/reservations')->middleware('auth')->group(function () {
+Route::prefix('client/reservations')->middleware(['auth', 'role:user'])->group(function () {
     Route::get('/', [ClientsController::class, 'index'])->name('client.index');
     Route::get('/success', [ClientsController::class, 'success'])->name('client.reservations.success'); // stripe
     Route::get('/{room}', [ClientsController::class, 'show'])->name('client.show');
     Route::post('/{room}', [ClientsController::class, 'store'])->name('client.store');
 });
 
-Route::get('/my-reservations', [ClientsController::class, 'my_reservations'])->name('client.my-reservations');
+Route::get('/my-reservations', [ClientsController::class, 'my_reservations'])
+    ->name('client.my-reservations')->middleware(['auth', 'role:user']);
 
 // reception 
-Route::prefix('reception/dashboard')->middleware('auth')->group(function () {
+Route::prefix('reception/dashboard')->middleware(['auth', 'role:admin,reception'])->group(function () {
     Route::get("/", [ReceptionController::class, 'index'])->name('reception.pending.index');
     Route::post("/{user}", [ReceptionController::class, 'store'])->name('reception.pending.store');
 });
-Route::get('reception/Approved', [ReceptionController::class, 'approved'])->name('reception.Approved.index');
-Route::get('reception/reservations', [ReceptionController::class, 'reservations'])->name('reception.reservations.index');
+Route::get('reception/Approved', [ReceptionController::class, 'approved'])->name('reception.Approved.index')
+    ->middleware(['auth', 'role:admin,reception']);
+
+Route::get('reception/reservations', [ReceptionController::class, 'reservations'])
+    ->name('reception.reservations.index')->middleware(['auth', 'role:admin,reception']);

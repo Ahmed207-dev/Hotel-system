@@ -27,17 +27,9 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected function redirectTo()
-    {
-        $role = Auth::user()->role;
+    protected $redirectTo = '/';
 
-        return match ($role) {
-            'admin'        => '/admin/mangers',
-            'manager'      => '/manager/dashboard',
-            'reception' => '/reception/dashboard',
-            'user'       => '/client/reservations',
-        };
-    }
+
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
